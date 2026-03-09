@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Principles - Interactive Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-deep: #08093E;
+            --brand-navy: #0a0c4f;
+            --brand-blue: #12195b;
+            --brand-muted: #484766;
+            --brand-light: #dae3f3;
+            --brand-bg: #edf1f8;
+            --white: #ffffff;
+            /* Standardised utility colours */
+            --red-bg: #fef2f2;
+            --red-border: #fecaca;
+            --red-accent: #dc2626;
+            --red-text: #7f1d1d;
+            
+            --green-bg: #f0fdf4;
+            --green-border: #bbf7d0;
+            --green-accent: #16a34a;
+            --green-text: #064e3b;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--brand-bg);
+            color: var(--brand-deep);
+            overflow-x: hidden;
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--brand-light);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .toggle-container {
+            background-color: var(--brand-bg);
+            padding: 3px;
+            border-radius: 8px;
+        }
+
+        .toggle-btn {
+            transition: all 0.2s ease;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .toggle-btn.active {
+            background-color: var(--brand-deep);
+            color: var(--white);
+        }
+
+        .toggle-btn:not(.active) {
+            color: var(--brand-muted);
+        }
+
+        .highlight-box {
+            padding: 1.25rem;
+            border-radius: 8px;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Accordion Styling */
+        .avoid-item-wrapper {
+            border: 1.5px solid var(--brand-light);
+            border-radius: 10px;
+            margin-bottom: 8px;
+            overflow: hidden;
+            background-color: var(--white);
+        }
+
+        .avoid-item-wrapper.active {
+            border-color: var(--brand-navy);
+        }
+
+        .avoid-btn {
+            width: 100%;
+            text-align: left;
+            padding: 14px 16px;
+            background: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--brand-navy);
+            border: none;
+            outline: none;
+        }
+
+        .avoid-item-wrapper.active .avoid-btn {
+            background-color: var(--brand-navy);
+            color: var(--white) !important;
+        }
+
+        .avoid-popout {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background-color: var(--brand-navy);
+            color: var(--white);
+        }
+
+        .avoid-popout.show {
+            max-height: 120px;
+        }
+
+        .avoid-popout-content {
+            padding: 0 16px 14px 16px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            opacity: 0.9;
+        }
+
+        .chevron {
+            transition: transform 0.3s ease;
+        }
+
+        .avoid-item-wrapper.active .chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Card Footer Utility */
+        .card-footer-tip {
+            background-color: var(--brand-light);
+            color: var(--brand-deep);
+            padding: 1.25rem;
+            font-size: 0.95rem;
+            font-style: italic;
+            font-weight: 700;
+            border-top: 1px solid var(--brand-light);
+            border-radius: 0 0 10px 10px;
+            height: 100px; /* Uniform height */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-6 min-h-screen flex flex-col max-w-7xl mx-auto w-full">
+
+    <!-- Header -->
+    <header class="mb-6 text-center">
+        <div style="background-color: #08093E;" class="text-white py-4 px-8 rounded-xl shadow-md">
+            <h1 class="text-3xl md:text-4xl font-bold tracking-tight">Language</h1>
+            <p style="color: #dae3f3;" class="text-sm font-light uppercase tracking-widest mt-1">Communication Principles</p>
+        </div>
+    </header>
+
+    <main class="grid grid-cols-1 md:grid-cols-3 gap-6 flex-grow">
+        
+        <!-- Section 1: Remove the Why -->
+        <section class="card">
+            <div class="p-5 border-b" style="border-color: #dae3f3;">
+                <div class="flex items-center gap-2 mb-1">
+                    <span style="background-color: #0a0c4f;" class="text-white w-7 h-7 rounded-md flex items-center justify-center font-bold text-sm">1</span>
+                    <h2 class="text-xl font-bold" style="color: #0a0c4f;">Remove the "Why"</h2>
+                </div>
+                <p class="text-sm brand-muted font-medium">Switch from defensive to reframed enquiry.</p>
+            </div>
+            
+            <div class="p-5 flex-grow">
+                <div class="toggle-container flex mb-5">
+                    <button onclick="toggleWhy(0)" id="why-btn-0" class="toggle-btn active flex-1 py-2 font-bold rounded-md">DEFENSIVE</button>
+                    <button onclick="toggleWhy(1)" id="why-btn-1" class="toggle-btn flex-1 py-2 font-bold rounded-md">REFRAMED</button>
+                </div>
+
+                <div id="why-content" class="flex flex-col gap-4">
+                    <!-- JS Injected -->
+                </div>
+            </div>
+            
+            <div class="card-footer-tip">
+                "Why" triggers internal justification rather than problem-solving.
+            </div>
+        </section>
+
+        <!-- Section 2: No But... -->
+        <section class="card">
+            <div class="p-5 border-b" style="border-color: #dae3f3;">
+                <div class="flex items-center gap-2 mb-1">
+                    <span style="background-color: #0a0c4f;" class="text-white w-7 h-7 rounded-md flex items-center justify-center font-bold text-sm">2</span>
+                    <h2 class="text-xl font-bold" style="color: #0a0c4f;">No "But"...</h2>
+                </div>
+                <p class="text-sm brand-muted font-medium">Avoid negating preceding information.</p>
+            </div>
+
+            <div class="p-5 flex-grow flex flex-col justify-center gap-6">
+                <!-- WRONG STATE -->
+                <div class="highlight-box border-l-4" style="background-color: var(--red-bg); border-color: var(--red-accent);">
+                    <p class="text-xs font-bold uppercase mb-1 tracking-widest" style="color: var(--red-accent);">The Barrier (Wrong)</p>
+                    <p class="text-base leading-relaxed font-bold" style="color: var(--red-text);">
+                        "I understand you believe the West Coast Eagles are fantastic, <strong class="underline decoration-2" style="color: var(--red-accent);">but</strong> they are not Collingwood."
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <div class="h-px flex-grow bg-gray-200"></div>
+                    <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Switch To</span>
+                    <div class="h-px flex-grow bg-gray-200"></div>
+                </div>
+
+                <!-- RIGHT STATE -->
+                <div class="highlight-box border-l-4" style="background-color: var(--green-bg); border-color: var(--green-accent);">
+                    <p class="text-xs font-bold uppercase mb-1 tracking-widest" style="color: var(--green-accent);">The Bridge (Right)</p>
+                    <p class="text-base leading-relaxed font-bold" style="color: var(--green-text);">
+                        "I heard you say the West Coast Eagles are fantastic <strong style="color: var(--green-accent);">and like Collingwood</strong>, they use specific strategies to elevate their games."
+                    </p>
+                </div>
+            </div>
+            
+            <div class="card-footer-tip">
+                "And" validates perspectives; "But" erases them.
+            </div>
+        </section>
+
+        <!-- Section 3: Avoid... -->
+        <section class="card">
+            <div class="p-5 border-b" style="border-color: #dae3f3;">
+                <div class="flex items-center gap-2 mb-1">
+                    <span style="background-color: #0a0c4f;" class="text-white w-7 h-7 rounded-md flex items-center justify-center font-bold text-sm">3</span>
+                    <h2 class="text-xl font-bold" style="color: #0a0c4f;">Avoid...</h2>
+                </div>
+                <p class="text-sm brand-muted font-medium">Select a term to see why it creates resistance.</p>
+            </div>
+
+            <div class="p-5 flex-grow">
+                <div id="avoid-list" class="flex flex-col">
+                    <!-- JS Injected -->
+                </div>
+            </div>
+            
+            <div class="card-footer-tip">
+                Absolutes end dialogue and are rarely 100% true.
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-8 py-4 border-t" style="border-color: #dae3f3;">
+        <p class="text-xs font-bold text-center uppercase tracking-widest" style="color: #08093E;">
+            Copyright &copy; 2025 REFRAME WA CONSULTING. All rights reserved.
+        </p>
+    </footer>
+
+    <script>
+        const whyData = [
+            {
+                examples: [
+                    { text: 'Why did you not pick up Andrew at 2:00 pm?' },
+                    { text: 'Why did you do that?' }
+                ]
+            },
+            {
+                examples: [
+                    { text: 'What prevented you from picking up Andrew at 2:00 pm?' },
+                    { text: 'Help me understand what prompted you to do that?' }
+                ]
+            }
+        ];
+
+        const avoidWords = [
+            { id: 'a1', word: "Always", desc: "Generalises behaviour and creates immediate defensiveness, making the other person feel unheard." },
+            { id: 'a2', word: "Never", desc: "Ignores effort and previous successes, causing a total shutdown in communication." },
+            { id: 'a3', word: "All the time", desc: "Exaggerates frequency, making your claim feel unfair and factually incorrect." },
+            { id: 'a4', word: "Every time", desc: "Leaves no room for exceptions or growth, trapping the person in a fixed label." }
+        ];
+
+        function toggleWhy(index) {
+            document.getElementById('why-btn-0').classList.toggle('active', index === 0);
+            document.getElementById('why-btn-1').classList.toggle('active', index === 1);
+            renderWhy(index);
+        }
+
+        function renderWhy(index) {
+            const container = document.getElementById('why-content');
+            container.innerHTML = '';
+            
+            whyData[index].examples.forEach(ex => {
+                const div = document.createElement('div');
+                div.className = `fade-in p-5 rounded-lg border flex items-start gap-3 text-lg font-bold shadow-sm`;
+                
+                if (index === 0) {
+                    div.style.borderColor = "var(--red-border)";
+                    div.style.backgroundColor = "var(--red-bg)";
+                    div.innerHTML = `<span style="color: var(--red-accent);" class="font-black text-base mt-0.5">✕</span><span style="color: var(--red-text);">${ex.text.replace('Why', '<u style="color: var(--red-accent);" class="font-black">Why</u>')}</span>`;
+                } else {
+                    div.style.borderColor = "var(--green-border)";
+                    div.style.backgroundColor = "var(--green-bg)";
+                    div.innerHTML = `<span style="color: var(--green-accent);" class="font-black text-base mt-0.5">✓</span><span style="color: var(--green-text);">${ex.text}</span>`;
+                }
+                
+                container.appendChild(div);
+            });
+        }
+
+        function toggleAvoid(id) {
+            const wrapper = document.getElementById(`wrap-${id}`);
+            const pop = document.getElementById(`pop-${id}`);
+            const isActive = wrapper.classList.contains('active');
+
+            document.querySelectorAll('.avoid-item-wrapper').forEach(w => w.classList.remove('active'));
+            document.querySelectorAll('.avoid-popout').forEach(p => p.classList.remove('show'));
+
+            if (!isActive) {
+                wrapper.classList.add('active');
+                pop.classList.add('show');
+            }
+        }
+
+        function renderAvoid() {
+            const container = document.getElementById('avoid-list');
+            avoidWords.forEach(item => {
+                const wrapper = document.createElement('div');
+                wrapper.id = `wrap-${item.id}`;
+                wrapper.className = "avoid-item-wrapper";
+                
+                const btn = document.createElement('button');
+                btn.className = "avoid-btn font-bold text-xl";
+                btn.onclick = () => toggleAvoid(item.id);
+                btn.innerHTML = `<span>${item.word}</span><span class="chevron text-sm">▼</span>`;
+                
+                const pop = document.createElement('div');
+                pop.id = `pop-${item.id}`;
+                pop.className = "avoid-popout";
+                pop.innerHTML = `<div class="avoid-popout-content font-medium">${item.desc}</div>`;
+
+                wrapper.appendChild(btn);
+                wrapper.appendChild(pop);
+                container.appendChild(wrapper);
+            });
+        }
+
+        window.onload = () => {
+            renderWhy(0);
+            renderAvoid();
+        };
+    </script>
+</body>
+</html>
